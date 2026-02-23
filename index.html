@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90 Sterling Road Inc. | Strategic Infrastructure Portfolio</title>
+    <style>
+        :root {
+            --navy: #002147;
+            --steel: #4A5568;
+            --light-gray: #F7FAFC;
+            --accent: #B8860B; /* Executive Gold/Brass */
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #2D3748;
+            background-color: var(--white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: #4A5568;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--steel);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 33, 71, 0.85), rgba(0, 33, 71, 0.85)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #CBD5E0;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .accent-line {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        /* Project Pillars */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .pillar-grid.reverse {
+            direction: rtl;
+        }
+
+        .pillar-grid.reverse .pillar-content {
+            direction: ltr;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: #EDF2F7;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A0AEC0;
+            font-weight: 600;
+            text-transform: uppercase;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+            transition: var(--transition);
+        }
+
+        .image-placeholder:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .stat-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--light-gray);
+            border-left: 4px solid var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .data-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .data-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .data-label {
+            color: var(--steel);
+            font-weight: 500;
+        }
+
+        .data-value {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* Risk Cards */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .risk-card {
+            background: var(--light-gray);
+            padding: 2.5rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .risk-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .risk-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        /* Impact Stats */
+        .impact-bar {
+            background: var(--navy);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-item h4 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-item p {
+            color: #CBD5E0;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Roadmap Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: #E2E8F0;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+            width: 50%;
+            padding: 0 3rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+
+        .phase-label {
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CTA */
+        #cta {
+            background: var(--light-gray);
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .pillar-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .pillar-grid.reverse { direction: ltr; }
+            .impact-grid { grid-template-columns: 1fr 1fr; }
+            .timeline::before { left: 0; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 2rem; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-dot { left: -7px !important; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">90 STERLING</a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#mining">Mining & Energy</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#transport">Transport</a></li>
+                <li><a href="#financing">Financing</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: EXECUTIVE HERO -->
+    <section id="hero">
+        <div class="container hero-content">
+            <p style="letter-spacing: 4px; margin-bottom: 0.5rem;">ESTABLISHED CAPITAL</p>
+            <h1>90 STERLING ROAD INC.</h1>
+            <p>Deploying large-scale capital into strategic infrastructure assets to catalyze continental economic transformation and sovereign modernization.</p>
+            <div class="accent-line" style="margin: 0 auto;"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: STRATEGIC OVERVIEW -->
+    <section id="overview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Strategic Overview</h2>
+                <div class="accent-line"></div>
+            </div>
+            <div style="max-width: 900px;">
+                <h3 style="color: var(--navy); margin-bottom: 2rem;">Architecting the Future of Emerging Markets</h3>
+                <p>90 Sterling Road Inc. operates at the intersection of private equity and sovereign development. Our mandate is the deployment of a $12.5B multi-phase infrastructure fund focused on addressing the critical bottlenecks in industrial production, energy reliability, and logistical connectivity.</p>
+                <p>We do not merely build infrastructure; we create <strong>economic multipliers</strong>. By modernizing core sectors, we enable a cascading job creation effect, transforming regional economies from resource-dependency to value-added industrial hubs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PILLAR I - MINING & ENERGY -->
+    <section id="mining" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="pillar-grid">
+                <div class="pillar-content">
+                    <span class="stat-badge">PILLAR I</span>
+                    <h2>Mining & Energy Modernization</h2>
+                    <p>Transitioning from raw extraction to high-value processing. Our energy strategy integrates traditional oil logistics with decentralized renewable grids to power industrial zones.</p>
+                    
+                    <ul class="data-list">
+                        <li><span class="data-label">Projected CAPEX</span> <span class="data-value">$4.2 Billion</span></li>
+                        <li><span class="data-label">Direct Employment</span> <span class="data-value">18,500 Full-time</span></li>
+                        <li><span class="data-label">ESG Standard</span> <span class="data-value">Net Zero 2040 Target</span></li>
+                        <li><span class="data-label">Processing Yield</span> <span class="data-value">+35% Efficiency Gain</span></li>
+                    </ul>
+                    <p style="margin-top: 2rem; font-style: italic; border-left: 2px solid var(--accent); padding-left: 1rem;">
+                        "By integrating refining capacity directly with extraction sites, we eliminate midstream leakage and double domestic GDP contribution."
+                    </p>
+                </div>
+                <div class="image-placeholder">
+                    <img src="https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&q=80&w=2070" alt="Mining and Energy">
+                    <span style="position:absolute">Energy Hub Alpha</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PILLAR II - EDUCATION -->
+    <section id="education">
+        <div class="container">
+            <div class="pillar-grid reverse">
+                <div class="pillar-content">
+                    <span class="stat-badge">PILLAR II</span>
+                    <h2>Workforce Development Engine</h2>
+                    <p>Modern infrastructure requires a modern workforce. Our TVET (Technical and Vocational Education and Training) initiative adopts the dual-apprenticeship model to sync education with project demands.</p>
+                    
+                    <ul class="data-list">
+                        <li><span class="data-label">Training Centers</span> <span class="data-value">12 Regional Hubs</span></li>
+                        <li><span class="data-label">Annual Graduates</span> <span class="data-value">45,000 Certified</span></li>
+                        <li><span class="data-label">Placement Rate</span> <span class="data-value">92% within 6 months</span></li>
+                        <li><span class="data-label">Digital Literacy</span> <span class="data-value">100% Core Curriculum</span></li>
+                    </ul>
+                </div>
+                <div class="image-placeholder">
+                    <img src="https://images.unsplash.com/photo-1581092921461-7d1568637f6a?auto=format&fit=crop&q=80&w=2070" alt="Education Workforce">
+                    <span style="position:absolute">Innovation Academy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PILLAR III - TRANSPORT & DIGITAL -->
+    <section id="transport" style="background: var(--navy); color: var(--white);">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: var(--white);">Transport & Digital Infrastructure</h2>
+                <div class="accent-line"></div>
+            </div>
+            
+            <div class="pillar-grid">
+                <div class="pillar-content">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">The Logistics Corridor</h3>
+                    <p style="color: #CBD5E0;">Addressing the congestion at the Port of Abidjan and expanding the San Pedro capacity through deep-water modernization. This is linked via a high-speed fiber-optic rail corridor.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+                        <div style="background: rgba(255,255,255,0.05); padding: 1.5rem;">
+                            <h4 style="color: var(--accent);">Port San Pedro</h4>
+                            <p style="font-size: 0.8rem; color: #A0AEC0;">Expansion to 50M tons/yr capacity.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 1.5rem;">
+                            <h4 style="color: var(--accent);">Fiber Backbone</h4>
+                            <p style="font-size: 0.8rem; color: #A0AEC0;">5,000km of Tier-3 fiber.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-placeholder" style="background: #1A202C;">
+                    <img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&q=80&w=2070" alt="Transport Infrastructure">
+                    <span style="position:absolute">Logistics Hub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: FINANCING STRATEGY -->
+    <section id="financing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Financing & Risk Management</h2>
+                <div class="accent-line"></div>
+            </div>
+            <div class="risk-grid">
+                <div class="risk-card">
+                    <h3>PPP Model</h3>
+                    <p>Public-Private Partnership structures with government-backed guarantees and long-term concession agreements.</p>
+                </div>
+                <div class="risk-card">
+                    <h3>FX Risk Mitigation</h3>
+                    <p>Advanced hedging strategies and revenue indexation to mitigate exchange rate volatility in emerging markets.</p>
+                </div>
+                <div class="risk-card">
+                    <h3>Debt Sustainability</h3>
+                    <p>Balanced capital stacks ensuring a 60:40 debt-to-equity ratio, maintaining sovereign credit integrity.</p>
+                </div>
+                <div class="risk-card">
+                    <h3>Climate Resilience</h3>
+                    <p>All projects undergo rigorous environmental stress testing to ensure 50-year structural viability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: ECONOMIC IMPACT -->
+    <div class="impact-bar">
+        <div class="container">
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <h4>$12.5B</h4>
+                    <p>Total Portfolio Value</p>
+                </div>
+                <div class="impact-item">
+                    <h4>120K</h4>
+                    <p>Direct & Indirect Jobs</p>
+                </div>
+                <div class="impact-item">
+                    <h4>+4.2%</h4>
+                    <p>Regional GDP Impact</p>
+                </div>
+                <div class="impact-item">
+                    <h4>150+</h4>
+                    <p>Private Partners</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 8: ROADMAP -->
+    <section id="roadmap">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <h2 style="margin: 0 auto 1rem;">Implementation Roadmap</h2>
+                <div class="accent-line" style="margin: 0 auto;"></div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="phase-label">PHASE 1: 2024-2025</span>
+                    <h3>Infrastructure Foundation</h3>
+                    <p>Land acquisition, environmental permitting, and initial earthworks for the primary transport corridors and energy hubs.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="phase-label">PHASE 2: 2026-2028</span>
+                    <h3>Industrial Scaling</h3>
+                    <p>Commissioning of mineral processing plants and full integration of the TVET workforce development engine.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="phase-label">PHASE 3: 2029+</span>
+                    <h3>Regional Integration</h3>
+                    <p>Expansion of digital and physical networks to neighboring states, creating a unified economic sub-region.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: CALL TO ACTION -->
+    <section id="cta">
+        <div class="container">
+            <h2 style="color: var(--navy);">Join the Transformation</h2>
+            <p style="max-width: 600px; margin: 1rem auto;">We are currently inviting institutional partners and sovereign wealth funds to participate in the second round of capitalization.</p>
+            <a href="mailto:invest@90sterling.com" class="btn">Inquire for Prospectus</a>
+            <div style="margin-top: 4rem; color: #A0AEC0; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;">
+                90 Sterling Road Inc. &copy; 2024 | All Rights Reserved | Strictly Confidential
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(20px)";
+            section.style.transition = "all 0.8s ease-out";
+            observer.observe(section);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
